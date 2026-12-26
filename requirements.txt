@@ -1,0 +1,14 @@
+# Tests
+allure-pytest==2.16.2
+Pillow==13.0.0
+playwright==1.66.1
+pydantic==2.14.4
+pytest==9.2.0
+pytest-playwright==0.10.0
+pytest-rerunfailures==16.7
+pytest-xdist==3.9.0
+
+# Code checks
+mypy==2.5.0
+pre-commit==4.7.0
+ruff==0.17.8

@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # Both run from the project environment: they need the installed dependencies.
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy strict
+        entry: .venv/bin/mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      - id: test-rules
+        name: Test rules (title, feature, no fixed pauses)
+        entry: .venv/bin/python scripts/check_tests.py
+        language: system
+        files: ^tests/
+        pass_filenames: false
